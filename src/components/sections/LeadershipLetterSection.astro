@@ -9,14 +9,16 @@ import { CEO_LETTER } from '@data/report';
   class="scroll-mt-20 border-y border-slate-200 bg-surface-alt py-16 sm:py-20"
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-      <!-- Left Editorial Sidebar: Pull Quote & Executive Callouts -->
-      <aside class="space-y-6 lg:col-span-5">
+    <h2 id="letter-heading" class="sr-only">Letter to Stakeholders</h2>
+
+    <div class="mx-auto max-w-3xl">
+      <!-- Left Editorial Sidebar: Pull Quote & Executive Callouts (Hidden) -->
+      <!-- <aside class="space-y-6 lg:col-span-5">
         <div>
           <p class="text-xs font-extrabold tracking-widest text-brand-primary uppercase">
             Letter to Stakeholders
           </p>
-          <h2 id="letter-heading" class="mt-2 text-3xl font-extrabold text-ink-primary sm:text-4xl">
+          <h2 class="mt-2 text-3xl font-extrabold text-ink-primary sm:text-4xl">
             A Single Integrated System for Market Leadership
           </h2>
         </div>
@@ -33,7 +35,6 @@ import { CEO_LETTER } from '@data/report';
           </footer>
         </blockquote>
 
-        <!-- Executive Summary Callout Grid -->
         <div class="rounded-2xl border border-brand-primary/15 bg-white p-5">
           <h3 class="text-xs font-extrabold tracking-wider text-brand-primary uppercase">
             FY 2034 Executive Callouts
@@ -50,10 +51,10 @@ import { CEO_LETTER } from '@data/report';
             ))}
           </dl>
         </div>
-      </aside>
+      </aside> -->
 
-      <!-- Right Verbatim CEO Letter -->
-      <article class="rounded-2xl border border-slate-200 bg-white p-7 shadow-xs sm:p-10 lg:col-span-7">
+      <!-- Centered Verbatim CEO Letter -->
+      <article class="rounded-2xl border border-slate-200 bg-white p-7 shadow-xs sm:p-10">
         <p class="text-xl font-extrabold text-ink-primary">{CEO_LETTER.salutation}</p>
 
         <div class="mt-5 space-y-4 text-[15.5px] leading-[1.7] text-ink-secondary">

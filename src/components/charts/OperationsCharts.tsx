@@ -19,7 +19,7 @@ export default function OperationsCharts({ products }: Props) {
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
           <p class="text-xs font-bold tracking-wider text-brand-primary uppercase">
-            Pages 13–15 • Interactive Commercial &amp; Plant Visuals
+            Interactive Commercial &amp; Plant Visuals
           </p>
           <h3 class="mt-1 text-lg font-extrabold text-ink-primary">
             {tab === 'revenue' && 'Product Revenue Mix ($536.79M Total)'}

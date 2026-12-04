@@ -149,3 +149,79 @@ export interface SdgInitiative {
   description: string;
   secondaryDetail?: string;
 }
+
+export interface FinanceKpiCard {
+  id: string;
+  value: string;
+  label: string;
+  delta: string;
+}
+
+export interface RevenueAllocationSlice {
+  id: string;
+  label: string;
+  sharePct: number;
+  amountM: number;
+  color: string;
+}
+
+export interface ComparativeBarMetric {
+  id: string;
+  label: string;
+  y2033: number;
+  y2034: number;
+  deltaLabel?: string;
+}
+
+export interface BalanceSheetStackItem {
+  label: string;
+  y2033M: number;
+  y2034M: number;
+  color: string;
+}
+
+export interface CapitalReturnItem {
+  id: string;
+  label: string;
+  amountM: number;
+  color: string;
+  note: string;
+}
+
+export interface SegmentDemandOutlook {
+  segment: SegmentName;
+  actual2034K: number;
+  projected2035K: number;
+  growthPct: number;
+}
+
+export interface PlantUtilizationRow {
+  product: string;
+  utilizationPct: number;
+  stockedOut?: boolean;
+  nextRoundCapacity?: number;
+}
+
+export interface BondTranche {
+  series: string;
+  amountM: number;
+  yieldPct: number;
+  color: string;
+}
+
+export interface StrategicRoadmapStep {
+  step: number;
+  title: string;
+  detail: string;
+}
+
+export interface FinancialStatementRow {
+  id: string;
+  label: string;
+  rowType: 'section' | 'item' | 'subtotal' | 'total';
+  fy2034K: number | null;
+  fy2034Pct?: string;
+  fy2033K: number | null;
+  fy2033Pct?: string;
+  indent?: boolean;
+}

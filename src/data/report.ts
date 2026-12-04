@@ -28,7 +28,7 @@ export const NAV_CHAPTERS: NavChapter[] = [
   { id: 'marketing-operations', label: 'Commercial & Operations', shortLabel: 'Operations', pageRef: 'pp. 13–18' },
   { id: 'financial-data', label: 'Financial Data', shortLabel: 'Financials', pageRef: 'pp. 4, 7, 16–18' },
   { id: 'sustainability', label: 'Sustainability & ESG', shortLabel: 'ESG', pageRef: 'pp. 19–20' },
-  { id: 'governance', label: 'Governance & Leadership', shortLabel: 'Leadership', pageRef: 'pp. 5–6' },
+  { id: 'finance-report', label: 'Finance & Statements', shortLabel: 'Finance', pageRef: '' },
 ];
 
 export const CEO_LETTER = {

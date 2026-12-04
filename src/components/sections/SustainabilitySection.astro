@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@data/assets';
 import { SUSTAINABILITY_ESG } from '@data/operations';
 ---
 
@@ -10,7 +11,7 @@ import { SUSTAINABILITY_ESG } from '@data/operations';
       <div class="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
         <div class="lg:col-span-5">
           <p class="text-xs font-extrabold tracking-widest text-blue-100 uppercase">
-            Pages 19–20 • ESG &amp; Human Capital
+            ESG &amp; Human Capital
           </p>
           <h2 id="sustainability-heading" class="mt-2 text-4xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Sustain-<br />ability<br />at Digby
@@ -63,37 +64,37 @@ import { SUSTAINABILITY_ESG } from '@data/operations';
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p class="text-xs font-extrabold tracking-widest text-brand-primary uppercase">
-            Page 20 • UN Sustainable Development Goals Alignment
+            UN Sustainable Development Goals Alignment
           </p>
           <h3 class="mt-1.5 text-2xl font-extrabold text-ink-primary">
             Environmentally and Socially Sustainable Business Practices
           </h3>
         </div>
-        <div class="flex flex-wrap gap-2" aria-label="Aligned UN Sustainable Development Goals">
+        <!-- <div class="flex flex-wrap items-center gap-2.5" aria-label="Aligned UN Sustainable Development Goals">
           {SUSTAINABILITY_ESG.sdgs.map((sdg) => (
-            <span
-              class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-extrabold text-white shadow-xs"
-              style={`background-color: ${sdg.color}`}
-            >
-              SDG {sdg.number}
-            </span>
+            <img
+              src={withBase(`/mini_sdg${sdg.number}.png`)}
+              alt={`UN Sustainable Development Goal ${sdg.number}: ${sdg.title}`}
+              class="h-11 w-11 rounded-lg object-cover shadow-xs"
+              loading="lazy"
+              decoding="async"
+            />
           ))}
-        </div>
+        </div> -->
       </div>
 
       <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         {SUSTAINABILITY_ESG.sdgs.map((sdg) => (
           <article class="print-avoid-break flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
             <div>
-              <div class="flex items-start gap-3.5">
-                <div
-                  class="tabular-nums flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl text-white"
-                  style={`background-color: ${sdg.color}`}
-                  aria-hidden="true"
-                >
-                  <span class="text-[9px] font-bold tracking-wider uppercase opacity-90">SDG</span>
-                  <span class="text-lg leading-none font-extrabold">{sdg.number}</span>
-                </div>
+              <div class="flex items-start gap-4">
+                <img
+                  src={withBase(`/mini_sdg${sdg.number}.png`)}
+                  alt={`UN Sustainable Development Goal ${sdg.number}: ${sdg.title}`}
+                  class="h-24 w-24 shrink-0 rounded-xl object-cover shadow-xs"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div>
                   <h4 class="text-base font-extrabold text-ink-primary">
                     SDG {sdg.number}: {sdg.title}

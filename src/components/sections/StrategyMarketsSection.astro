@@ -18,38 +18,39 @@ const PILLAR_ICONS: Record<string, string> = {
 
 <section id="strategy-markets" aria-labelledby="strategy-heading" class="scroll-mt-20 py-16 sm:py-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <!-- Part A: Strategic Pillars & Value Creation (Page 6) -->
-    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-7">
-        <p class="text-xs font-extrabold tracking-widest text-brand-primary uppercase">
-          Page 6 • Broad Differentiation Framework
-        </p>
-        <h2 id="strategy-heading" class="mt-2 text-3xl font-extrabold text-ink-primary sm:text-4xl">
-          Five Strategic Pillars &amp; Stakeholder Value Creation
-        </h2>
+    <!-- Part A: Strategic Pillars & Value Creation -->
+    <div class="max-w-3xl">
+      <p class="text-xs font-extrabold tracking-widest text-brand-primary uppercase">
+        Broad Differentiation Framework
+      </p>
+      <h2 id="strategy-heading" class="mt-2 text-3xl font-extrabold text-ink-primary sm:text-4xl">
+        Five Strategic Pillars &amp; Stakeholder Value Creation
+      </h2>
+    </div>
 
-        <div class="mt-7 space-y-4">
-          {STRATEGIC_PILLARS.map((pillar) => (
-            <div class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition-colors hover:border-brand-primary/35">
-              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-primary text-white">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d={PILLAR_ICONS[pillar.icon]} />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-base font-extrabold text-brand-primary">{pillar.title}</h3>
-                <p class="mt-0.5 text-sm text-ink-secondary">{pillar.description}</p>
-              </div>
+    <div class="mt-7 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+      <div class="space-y-4 lg:col-span-7">
+        {STRATEGIC_PILLARS.map((pillar) => (
+          <div class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition-colors hover:border-brand-primary/35">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-primary text-white">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d={PILLAR_ICONS[pillar.icon]} />
+              </svg>
             </div>
-          ))}
-        </div>
+            <div>
+              <h3 class="text-base font-extrabold text-brand-primary">{pillar.title}</h3>
+              <p class="mt-0.5 text-sm text-ink-secondary">{pillar.description}</p>
+            </div>
+          </div>
+        ))}
       </div>
 
       <div class="space-y-6 lg:col-span-5">
-        <VisualPlaceholders
+        <!-- <VisualPlaceholders
           variant="sensor-chip"
-          caption="Digby integrated sensor technology powering industrial, medical, automotive, and consumer applications (Annual Report p. 6)."
-        />
+          caption="
+          "
+        /> -->
 
         <!-- Value Creation Band -->
         <div class="overflow-hidden rounded-2xl border border-brand-primary/20 bg-brand-tint">
@@ -68,12 +69,12 @@ const PILLAR_ICONS: Record<string, string> = {
       </div>
     </div>
 
-    <!-- Part B: Industry & Markets (Page 7) -->
+    <!-- Part B: Industry & Markets -->
     <div class="mt-16 border-t border-slate-200 pt-14">
       <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
         <div class="lg:col-span-7">
           <p class="text-xs font-extrabold tracking-widest text-brand-primary uppercase">
-            Page 7 • Industry &amp; Markets
+            Industry &amp; Markets
           </p>
           <h3 class="mt-2 text-2xl font-extrabold text-ink-primary sm:text-3xl">
             Eight-Year Market Expansion &amp; Five-Segment Leadership

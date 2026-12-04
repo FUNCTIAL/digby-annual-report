@@ -41,7 +41,7 @@ export default function SegmentOverviewCharts({ segments, netProfitComparison }:
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p class="text-xs font-bold tracking-wider text-brand-primary uppercase">
-              Page 4 • Revenue Mix
+              Revenue Mix
             </p>
             <h3 class="mt-1 text-lg font-extrabold text-ink-primary">
               Revenue by Segment ($536.8M Total)
@@ -145,7 +145,7 @@ export default function SegmentOverviewCharts({ segments, netProfitComparison }:
       <div class="flex flex-col justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-5">
         <div>
           <p class="text-xs font-bold tracking-wider text-brand-primary uppercase">
-            Page 4 • Bottom-Line Expansion
+            Bottom-Line Expansion
           </p>
           <h3 class="mt-1 text-lg font-extrabold text-ink-primary">
             Net Profit Growth ($M)

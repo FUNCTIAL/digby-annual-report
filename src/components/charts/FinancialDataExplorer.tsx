@@ -418,9 +418,6 @@ export default function FinancialDataExplorer({
       </div>
 
       {/* Table Footnote */}
-      <div class="border-t border-slate-200 bg-surface-alt px-5 py-3 text-xs text-ink-muted">
-        Source: Digby Annual Report 2034 (Industry C165559). Click column headers to sort numerically or alphabetically. Note: Complete statutory Balance Sheet and Cash Flow Statement schedules are not included in this 20-page draft edition and are therefore not extrapolated.
-      </div>
     </div>
   );
 }

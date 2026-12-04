@@ -21,7 +21,7 @@ export default function EightYearExpansionChart({ data }: Props) {
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p class="text-xs font-bold tracking-wider text-brand-primary uppercase">
-            Page 17 • 8-Year Trajectory (2026–2034)
+            8-Year Trajectory (2026–2034)
           </p>
           <h3 class="mt-1 text-xl font-extrabold text-ink-primary">
             Sales &amp; Contribution Margin Expansion
