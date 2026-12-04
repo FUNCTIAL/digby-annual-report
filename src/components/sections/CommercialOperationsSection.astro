@@ -1,0 +1,272 @@
+---
+import VisualPlaceholders from '@components/brand/VisualPlaceholders.astro';
+import EightYearExpansionChart from '@components/charts/EightYearExpansionChart';
+import OperationsCharts from '@components/charts/OperationsCharts';
+import { withBase } from '@data/assets';
+import { EIGHT_YEAR_PERFORMANCE } from '@data/financials';
+import { MARKETING_EXECUTION, PRODUCTION_OPERATIONS } from '@data/operations';
+import { SENSOR_PRODUCTS } from '@data/portfolio';
+---
+
+<section id="marketing-operations" aria-labelledby="ops-heading" class="scroll-mt-20 py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Part A: Marketing & Commercial Execution (Pages 13–14) -->
+    <div>
+      <!-- <p class="text-xs font-extrabold tracking-widest text-brand-primary uppercase">
+        Pages 13–14 • Commercial Execution
+      </p> -->
+      <h2 id="ops-heading" class="mt-2 text-3xl font-extrabold text-ink-primary sm:text-4xl">
+        {MARKETING_EXECUTION.headline}
+      </h2>
+      <p class="mt-3 max-w-4xl text-base leading-relaxed text-ink-secondary">
+        {MARKETING_EXECUTION.intro}
+      </p>
+
+      <!-- Commercial Summary Strip -->
+      <div class="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div class="flex flex-col justify-between rounded-2xl border border-brand-primary/20 bg-brand-tint p-6 lg:col-span-4">
+          <div>
+            <span class="text-xs font-extrabold tracking-wider text-brand-dark uppercase">
+              Overall Unit Market Share
+            </span>
+            <p class="tabular-nums mt-2 text-5xl font-extrabold text-brand-primary">
+              {MARKETING_EXECUTION.unitMarketShare.value}
+            </p>
+            <p class="mt-1 text-sm font-bold text-ink-primary">
+              {MARKETING_EXECUTION.unitMarketShare.yoyChange} (vs. {MARKETING_EXECUTION.unitMarketShare.priorYear})
+            </p>
+            <p class="mt-1 text-xs text-ink-muted">
+              Exceeded {MARKETING_EXECUTION.unitMarketShare.objective}
+            </p>
+          </div>
+
+          <div class="mt-5 border-t border-brand-primary/15 pt-4">
+            <h3 class="text-xs font-extrabold text-brand-dark uppercase">Key Highlights</h3>
+            <ul class="mt-2 space-y-2 text-xs leading-relaxed text-ink-secondary">
+              {MARKETING_EXECUTION.keyHighlights.map((h) => (
+                <li class="flex gap-2">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" aria-hidden="true"></span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Marketing Investment Allocation ($34.45M) -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-8">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold text-ink-primary">
+              FY 2034 Commercial Investment (${MARKETING_EXECUTION.budget.totalM.toFixed(2)}M)
+            </h3>
+            <span class="tabular-nums rounded-full bg-brand-tint px-3 py-1 text-xs font-extrabold text-brand-dark">
+              {MARKETING_EXECUTION.budget.pctOfRevenue} of Annual Revenue
+            </span>
+          </div>
+
+          <!-- Split Bar -->
+          <div class="mt-4">
+            <div class="flex h-4 w-full overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Marketing budget split: 67.34% Promotion ($23.20M) and 32.66% Sales ($11.25M)">
+              <div class="bg-brand-primary" style={`width: ${MARKETING_EXECUTION.budget.promotionSharePct}%`}></div>
+              <div class="bg-teal-400" style={`width: ${MARKETING_EXECUTION.budget.salesSharePct}%`}></div>
+            </div>
+            <div class="tabular-nums mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div class="rounded-xl bg-surface-alt p-3.5">
+                <p class="flex items-center gap-2 text-xs font-bold text-ink-muted">
+                  <span class="h-2.5 w-2.5 rounded-xs bg-brand-primary" aria-hidden="true"></span>
+                  Promotion Budget
+                </p>
+                <p class="mt-1 text-2xl font-extrabold text-brand-primary">
+                  ${MARKETING_EXECUTION.budget.promotionM.toFixed(2)}M
+                </p>
+                <p class="text-xs text-ink-secondary">
+                  {MARKETING_EXECUTION.budget.promotionSharePct}% of marketing • {MARKETING_EXECUTION.budget.promotionPctRevenue} of revenue
+                </p>
+              </div>
+              <div class="rounded-xl bg-surface-alt p-3.5">
+                <p class="flex items-center gap-2 text-xs font-bold text-ink-muted">
+                  <span class="h-2.5 w-2.5 rounded-xs bg-teal-400" aria-hidden="true"></span>
+                  Sales Budget
+                </p>
+                <p class="mt-1 text-2xl font-extrabold text-ink-primary">
+                  ${MARKETING_EXECUTION.budget.salesM.toFixed(2)}M
+                </p>
+                <p class="text-xs text-ink-secondary">
+                  {MARKETING_EXECUTION.budget.salesSharePct}% of marketing • {MARKETING_EXECUTION.budget.salesPctRevenue} of revenue
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Commercial Efficiency Metrics -->
+          <dl class="tabular-nums mt-5 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5 sm:grid-cols-4">
+            <div>
+              <dt class="text-[11px] font-bold text-ink-muted">Revenue per Spend</dt>
+              <dd class="mt-0.5 text-xl font-extrabold text-brand-primary">{MARKETING_EXECUTION.budget.revenuePerSpend}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold text-ink-muted">Share of Voice</dt>
+              <dd class="mt-0.5 text-xl font-extrabold text-ink-primary">{MARKETING_EXECUTION.budget.shareOfVoice}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold text-ink-muted">Avg. Awareness</dt>
+              <dd class="mt-0.5 text-xl font-extrabold text-ink-primary">{MARKETING_EXECUTION.channelStats.averageAwareness}</dd>
+              <dd class="text-[11px] font-semibold text-brand-primary">{MARKETING_EXECUTION.channelStats.awarenessYoy}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold text-ink-muted">Avg. Accessibility</dt>
+              <dd class="mt-0.5 text-xl font-extrabold text-ink-primary">{MARKETING_EXECUTION.channelStats.averageAccessibility}</dd>
+              <dd class="text-[11px] font-semibold text-brand-primary">{MARKETING_EXECUTION.channelStats.accessibilityTargetStatus}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Execution Pillars + CES 2034 & Digital B2B Portal Media -->
+      <div class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
+        {MARKETING_EXECUTION.executionPillars.map((pillar) => (
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="text-sm font-extrabold text-brand-dark">{pillar.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-ink-secondary">{pillar.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <figure class="overflow-hidden rounded-xl border border-brand-primary/15 bg-white shadow-xs">
+          <img
+            src={withBase('/CES.png')}
+            alt={MARKETING_EXECUTION.visualFrames[0].caption}
+            class="aspect-[16/9] w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="border-t border-brand-primary/10 bg-white px-4 py-2.5 text-xs text-ink-muted">
+            {MARKETING_EXECUTION.visualFrames[0].caption}
+          </figcaption>
+        </figure>
+
+        <figure class="overflow-hidden rounded-xl border border-brand-primary/15 bg-white shadow-xs">
+          <img
+            src={withBase('/Website.png')}
+            alt={MARKETING_EXECUTION.visualFrames[1].caption}
+            class="aspect-[16/9] w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="border-t border-brand-primary/10 bg-white px-4 py-2.5 text-xs text-ink-muted">
+            {MARKETING_EXECUTION.visualFrames[1].caption}
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Interactive Commercial & Plant Chart Suite (client:visible) -->
+      <div class="mt-8">
+        <OperationsCharts client:visible products={SENSOR_PRODUCTS} />
+      </div>
+    </div>
+
+    <!-- Part B: Production, Cost Leadership & Asset Optimization (Pages 15–18) -->
+    <div class="mt-16 border-t border-slate-200 pt-14">
+      <!-- <p class="text-xs font-extrabold tracking-widest text-brand-primary uppercase">
+        Pages 15–18 • Production, Cost Leadership &amp; Capital Efficiency
+      </p> -->
+      <h3 class="mt-2 text-2xl font-extrabold text-ink-primary sm:text-3xl">
+        Production &amp; Operational Execution
+      </h3>
+
+      <!-- 4 Operational KPI Cards (Page 15) -->
+      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {PRODUCTION_OPERATIONS.kpis.map((kpi) => (
+          <div class="rounded-2xl border border-brand-primary/20 bg-brand-tint p-5 text-center">
+            <p class="tabular-nums text-3xl font-extrabold text-brand-primary sm:text-4xl">
+              {kpi.value}
+            </p>
+            <p class="mt-1.5 text-xs font-bold text-ink-primary">{kpi.label}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Throughput & Forecasting Narratives -->
+      <div class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+          <h4 class="text-sm font-extrabold tracking-wide text-brand-primary uppercase">
+            {PRODUCTION_OPERATIONS.throughputHeadline}
+          </h4>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+            {PRODUCTION_OPERATIONS.throughputCopy}
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-brand-primary/20 bg-brand-tint/60 p-6">
+          <h4 class="text-sm font-extrabold tracking-wide text-brand-dark uppercase">
+            Key Operational Takeaways — Forecasting &amp; Inventory Control
+          </h4>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-primary">
+            {PRODUCTION_OPERATIONS.forecastingTakeaways}
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive 8-Year Sales & Contribution Margin Chart (client:visible) -->
+      <div class="mt-8">
+        <EightYearExpansionChart client:visible data={EIGHT_YEAR_PERFORMANCE} />
+      </div>
+
+      <!-- Permanent Cost Advantages Callout (Page 17) -->
+      <div class="mt-6 rounded-2xl border border-brand-primary/25 bg-brand-tint p-6 sm:p-7">
+        <h4 class="text-lg font-extrabold text-ink-primary">
+          {PRODUCTION_OPERATIONS.costLeadership.headline}
+        </h4>
+        <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+          {PRODUCTION_OPERATIONS.costLeadership.summary}
+        </p>
+        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {PRODUCTION_OPERATIONS.costLeadership.levers.map((lever) => (
+            <div class="rounded-xl border border-brand-primary/15 bg-white p-4">
+              <h5 class="text-sm font-extrabold text-brand-primary">{lever.title}</h5>
+              <p class="mt-1.5 text-xs leading-relaxed text-ink-secondary">{lever.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Asset Optimization & Stockout Post-Mortem (Page 18) -->
+      <div class="mt-10">
+        <h4 class="text-xl font-extrabold text-ink-primary">
+          Asset Optimization &amp; FY 2035 Stockout Post-Mortem
+        </h4>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {PRODUCTION_OPERATIONS.assetOptimization.metrics.map((m) => (
+            <div class="rounded-2xl bg-brand-primary p-5 text-center text-white shadow-xs">
+              <p class="tabular-nums text-3xl font-extrabold">{m.value}</p>
+              <p class="mt-1 text-xs font-semibold text-blue-100">{m.label}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div class="rounded-2xl border border-brand-primary/20 bg-brand-tint/60 p-6">
+            <h5 class="text-base font-extrabold text-brand-dark">Strategic Capacity Right-Sizing</h5>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              {PRODUCTION_OPERATIONS.assetOptimization.capacityRightSizing}
+            </p>
+          </div>
+          <div class="rounded-2xl border border-brand-primary/20 bg-brand-tint/60 p-6">
+            <h5 class="text-base font-extrabold text-brand-dark">Candid Post-Mortem &amp; FY 2035 Expansion</h5>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              {PRODUCTION_OPERATIONS.assetOptimization.stockoutPostMortem}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <VisualPlaceholders
+            variant="cleanroom"
+            caption="Automated high-throughput sensor assembly & lean warehouse execution."
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

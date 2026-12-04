@@ -1,0 +1,422 @@
+---
+interface Props {
+  variant:
+    | 'campus'
+    | 'sensor-chip'
+    | 'ceo-signature'
+    | 'leadership-team'
+    | 'ces-showcase'
+    | 'b2b-portal'
+    | 'cleanroom'
+    | 'sensor-traditional'
+    | 'sensor-low-end'
+    | 'sensor-size'
+    | 'sensor-high-end'
+    | 'sensor-performance';
+  caption?: string;
+  label?: string;
+  class?: string;
+}
+
+const { variant, caption, label, class: className = '' } = Astro.props;
+---
+
+{
+  variant === 'campus' && (
+    <figure class={`overflow-hidden rounded-2xl border border-brand-primary/15 bg-brand-tint ${className}`}>
+      <svg
+        viewBox="0 0 640 320"
+        class="h-full w-full"
+        role="img"
+        aria-label={label ?? 'Architectural rendering of Digby solar-roofed corporate headquarters campus'}
+      >
+        <defs>
+          <linearGradient id="campusSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1755fb" />
+            <stop offset="58%" stop-color="#3b82f6" />
+            <stop offset="100%" stop-color="#eef3ff" />
+          </linearGradient>
+          <pattern id="solarGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+            <path d="M16 0L0 16M0 0L16 16" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9" />
+          </pattern>
+        </defs>
+        <rect width="640" height="320" fill="url(#campusSky)" />
+        <!-- Geodesic solar canopy wings -->
+        <polygon points="40,220 140,145 270,175 230,245 40,245" fill="#0f3bb5" opacity="0.9" />
+        <polygon points="40,220 140,145 270,175 230,245 40,245" fill="url(#solarGrid)" />
+        <polygon points="210,195 340,130 480,175 430,245 210,245" fill="#1755fb" opacity="0.95" />
+        <polygon points="210,195 340,130 480,175 430,245 210,245" fill="url(#solarGrid)" />
+        <polygon points="410,190 520,138 615,188 615,245 410,245" fill="#0b2a82" opacity="0.92" />
+        <polygon points="410,190 520,138 615,188 615,245 410,245" fill="url(#solarGrid)" />
+        <!-- Glass facade struts -->
+        <g stroke="#ffffff" stroke-width="2.2" opacity="0.88">
+          <line x1="140" y1="145" x2="175" y2="245" />
+          <line x1="270" y1="175" x2="230" y2="245" />
+          <line x1="340" y1="130" x2="340" y2="245" />
+          <line x1="480" y1="175" x2="445" y2="245" />
+          <line x1="520" y1="138" x2="545" y2="245" />
+        </g>
+        <!-- Courtyard & reflecting pond -->
+        <rect x="0" y="245" width="640" height="75" fill="#0f172a" />
+        <ellipse cx="320" cy="282" rx="145" ry="18" fill="#1755fb" opacity="0.55" />
+        <rect x="440" y="266" width="144" height="30" rx="6" fill="#1755fb" />
+        <text x="512" y="286" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" letter-spacing="3">
+          DIGBY HQ
+        </text>
+        <text x="28" y="42" fill="#ffffff" font-size="11" font-weight="700" letter-spacing="2" opacity="0.9">
+          ENGINEERED FOR PERFORMANCE • BUILT FOR THE FUTURE
+        </text>
+      </svg>
+      {caption && (
+        <figcaption class="border-t border-brand-primary/10 bg-white px-4 py-2.5 text-xs text-ink-muted">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
+{
+  variant === 'sensor-chip' && (
+    <figure class={`overflow-hidden rounded-2xl border border-brand-primary/20 bg-brand-deep ${className}`}>
+      <svg
+        viewBox="0 0 440 320"
+        class="h-full w-full"
+        role="img"
+        aria-label={label ?? 'Digby next-generation integrated sensor processor graphic'}
+      >
+        <defs>
+          <radialGradient id="chipGlow" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#0b2a82" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="440" height="320" fill="#091d59" />
+        <rect width="440" height="320" fill="url(#chipGlow)" />
+        <!-- Circuit traces -->
+        <g stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.5" fill="none">
+          <path d="M0,70 H110 L135,95" />
+          <path d="M0,120 H95 L135,120" />
+          <path d="M0,170 H110 L135,170" />
+          <path d="M0,220 H100 L135,205" />
+          <path d="M440,75 H330 L305,100" />
+          <path d="M440,130 H345 L305,130" />
+          <path d="M440,185 H330 L305,185" />
+          <path d="M440,240 H320 L305,215" />
+          <path d="M180,0 V60" />
+          <path d="M220,0 V60" />
+          <path d="M260,0 V60" />
+          <path d="M180,320 V260" />
+          <path d="M220,320 V260" />
+          <path d="M260,320 V260" />
+        </g>
+        <!-- Pins -->
+        <g fill="#93c5fd">
+          {[95, 115, 135, 155, 175, 195, 215].map((y) => (
+            <>
+              <rect x="122" y={y} width="16" height="6" rx="2" />
+              <rect x="302" y={y} width="16" height="6" rx="2" />
+            </>
+          ))}
+          {[160, 180, 200, 220, 240, 260, 280].map((x) => (
+            <>
+              <rect x={x} y="54" width="6" height="16" rx="2" />
+              <rect x={x} y="250" width="6" height="16" rx="2" />
+            </>
+          ))}
+        </g>
+        <!-- Chip package -->
+        <rect x="138" y="70" width="164" height="180" rx="16" fill="#1755fb" stroke="#93c5fd" stroke-width="2" />
+        <rect x="152" y="84" width="136" height="152" rx="10" fill="#0f3bb5" stroke="#60a5fa" stroke-opacity="0.45" />
+        <ellipse cx="220" cy="156" rx="48" ry="18" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0.7" transform="rotate(-12 220 156)" />
+        <text x="220" y="164" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800" letter-spacing="3">
+          DIGBY
+        </text>
+        <text x="220" y="218" text-anchor="middle" fill="#bfdbfe" font-size="9.5" font-weight="600" letter-spacing="1.5">
+          CPOS 55–60 • 8 SENSOR LINES
+        </text>
+      </svg>
+      {caption && (
+        <figcaption class="border-t border-white/10 bg-brand-deep px-4 py-2.5 text-xs text-blue-100">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
+{
+  variant === 'ceo-signature' && (
+    <svg
+      viewBox="0 0 260 72"
+      class={`h-14 w-auto ${className}`}
+      role="img"
+      aria-label={label ?? 'Handwritten signature of Teerathad Udomjitwiwat, Founder and CEO of Digby'}
+      fill="none"
+    >
+      <path
+        d="M14,56 C24,38 38,16 54,14 C46,32 34,54 30,62 C40,48 56,36 66,38 C60,46 58,52 66,50 C74,48 84,34 90,32 C84,42 84,50 92,48 C100,46 112,26 118,22 C110,40 106,52 114,50 C122,48 134,34 142,36 C138,44 138,50 146,48 C156,46 168,26 178,16 C172,34 168,48 176,50 M196,18 C194,34 196,52 204,54 C214,56 226,30 236,12 M236,48 C238,48 239,49 239,50"
+        stroke="#0f172a"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  )
+}
+
+{
+  variant === 'leadership-team' && (
+    <figure class={`overflow-hidden rounded-2xl border border-brand-primary/15 bg-brand-tint ${className}`}>
+      <svg
+        viewBox="0 0 640 280"
+        class="h-full w-full"
+        role="img"
+        aria-label={label ?? 'Editorial portrait frame representing Digby five-member executive leadership team'}
+      >
+        <defs>
+          <linearGradient id="teamBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a" />
+            <stop offset="100%" stop-color="#0f3bb5" />
+          </linearGradient>
+        </defs>
+        <rect width="640" height="280" fill="url(#teamBg)" />
+        <!-- Subtle architectural lines -->
+        <g stroke="#ffffff" stroke-opacity="0.09" stroke-width="1">
+          <line x1="0" y1="60" x2="640" y2="60" />
+          <line x1="0" y1="120" x2="640" y2="120" />
+          <line x1="0" y1="180" x2="640" y2="180" />
+        </g>
+        <!-- Five abstract executive portrait silhouettes matching Page 6 team composition -->
+        {[
+          { cx: 112, cy: 138, accent: '#60a5fa', scale: 0.92 },
+          { cx: 214, cy: 144, accent: '#93c5fd', scale: 0.9 },
+          { cx: 320, cy: 122, accent: '#1755fb', scale: 1.06 },
+          { cx: 426, cy: 138, accent: '#93c5fd', scale: 0.94 },
+          { cx: 528, cy: 128, accent: '#60a5fa', scale: 0.98 },
+        ].map((p) => (
+          <g transform={`translate(${p.cx}, ${p.cy}) scale(${p.scale})`}>
+            <circle cx="0" cy="-22" r="24" fill="#eef3ff" fill-opacity="0.16" stroke={p.accent} stroke-width="2" />
+            <path d="M-42,102 C-42,46 -26,20 0,20 C26,20 42,46 42,102 Z" fill="#eef3ff" fill-opacity="0.14" stroke={p.accent} stroke-width="2" />
+            <path d="M-12,20 L0,46 L12,20" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.8" />
+          </g>
+        ))}
+        <rect x="24" y="20" width="236" height="28" rx="14" fill="#1755fb" />
+        <text x="142" y="38" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" letter-spacing="1.2">
+          EXECUTIVE LEADERSHIP • FY 2034
+        </text>
+        <text x="320" y="262" text-anchor="middle" fill="#dbeafe" font-size="11" font-weight="600">
+          Center: Teerathad Udomjitwiwat (Founder &amp; CEO) with Digby Senior Leadership Team
+        </text>
+      </svg>
+      {caption && (
+        <figcaption class="border-t border-brand-primary/10 bg-white px-4 py-2.5 text-xs text-ink-muted">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
+{
+  variant === 'ces-showcase' && (
+    <figure class={`overflow-hidden rounded-xl border border-brand-primary/15 bg-brand-deep ${className}`}>
+      <svg
+        viewBox="0 0 480 220"
+        class="h-full w-full"
+        role="img"
+        aria-label={label ?? 'Trade show showcase at CES 2034 in Las Vegas, USA'}
+      >
+        <defs>
+          <linearGradient id="cesGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0b2a82" />
+            <stop offset="60%" stop-color="#1755fb" />
+            <stop offset="100%" stop-color="#1e40af" />
+          </linearGradient>
+        </defs>
+        <rect width="480" height="220" fill="url(#cesGrad)" />
+        <!-- Booth arch & signage -->
+        <rect x="26" y="22" width="110" height="58" rx="6" fill="#0f172a" fill-opacity="0.7" stroke="#93c5fd" stroke-width="1.2" />
+        <text x="40" y="45" fill="#ffffff" font-size="12" font-weight="800">CES 2034</text>
+        <text x="40" y="61" fill="#93c5fd" font-size="8.5" font-weight="600">LAS VEGAS, USA</text>
+        <!-- Main display stage -->
+        <rect x="156" y="22" width="298" height="122" rx="10" fill="#0f172a" fill-opacity="0.55" stroke="#60a5fa" stroke-width="1.5" />
+        <text x="305" y="54" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" letter-spacing="3">
+          DIGBY
+        </text>
+        <text x="305" y="76" text-anchor="middle" fill="#dbeafe" font-size="10.5" font-weight="600">
+          Next-Gen Sensing Intelligence for a Safer, Smarter World
+        </text>
+        <!-- Pillar badges -->
+        {['Mobility', 'Smart Industry', 'Smart Env.', 'Smart Living'].map((item, i) => (
+          <g transform={`translate(${174 + i * 68}, 98)`}>
+            <rect width="60" height="24" rx="4" fill="#1755fb" fill-opacity="0.85" />
+            <text x="30" y="15" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="700">{item}</text>
+          </g>
+        ))}
+        <!-- Exhibition counter -->
+        <rect x="44" y="160" width="392" height="36" rx="8" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3" />
+        <text x="240" y="182" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" letter-spacing="1.2">
+          8-PRODUCT PORTFOLIO SHOWCASE • 33.38% SHARE OF VOICE
+        </text>
+      </svg>
+      {caption && (
+        <figcaption class="border-t border-brand-primary/10 bg-white px-4 py-2.5 text-xs text-ink-muted">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
+{
+  variant === 'b2b-portal' && (
+    <figure class={`overflow-hidden rounded-xl border border-brand-primary/15 bg-surface-alt ${className}`}>
+      <svg
+        viewBox="0 0 480 220"
+        class="h-full w-full"
+        role="img"
+        aria-label={label ?? 'Digital B2B product portal supporting DODO +201.4% revenue expansion'}
+      >
+        <rect width="480" height="220" fill="#eef3ff" />
+        <!-- Browser window chrome -->
+        <rect x="24" y="18" width="432" height="184" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+        <rect x="24" y="18" width="432" height="28" rx="10" fill="#0f172a" />
+        <circle cx="42" cy="32" r="4" fill="#60a5fa" />
+        <circle cx="56" cy="32" r="4" fill="#93c5fd" />
+        <circle cx="70" cy="32" r="4" fill="#dbeafe" />
+        <text x="240" y="35" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="600">
+          portal.digby-sensors.com/products/dodo
+        </text>
+        <!-- Portal hero split -->
+        <text x="44" y="76" fill="#1755fb" font-size="17" font-weight="800">DODO</text>
+        <text x="44" y="94" fill="#0f172a" font-size="11.5" font-weight="700">Performance Sensor</text>
+        <text x="44" y="112" fill="#475569" font-size="9">MTBF 27,000 hrs • Pfmn 17.4 • Survey 75</text>
+        <rect x="44" y="124" width="96" height="22" rx="4" fill="#1755fb" />
+        <text x="92" y="138" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">Request Datasheet</text>
+        <!-- Portal right card -->
+        <rect x="242" y="58" width="194" height="92" rx="8" fill="#0f3bb5" />
+        <rect x="262" y="74" width="154" height="58" rx="6" fill="#1755fb" stroke="#93c5fd" stroke-width="1.5" />
+        <text x="339" y="100" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">+201.4%</text>
+        <text x="339" y="118" text-anchor="middle" fill="#dbeafe" font-size="8.5" font-weight="600">
+          YoY REVENUE GROWTH • 1,548K UNITS
+        </text>
+        <!-- Bottom portal links -->
+        <rect x="44" y="164" width="120" height="24" rx="4" fill="#eef3ff" />
+        <text x="104" y="179" text-anchor="middle" fill="#0f3bb5" font-size="8.5" font-weight="700">Sensor Portfolio</text>
+        <rect x="176" y="164" width="128" height="24" rx="4" fill="#eef3ff" />
+        <text x="240" y="179" text-anchor="middle" fill="#0f3bb5" font-size="8.5" font-weight="700">Research &amp; Development</text>
+        <rect x="316" y="164" width="120" height="24" rx="4" fill="#eef3ff" />
+        <text x="376" y="179" text-anchor="middle" fill="#0f3bb5" font-size="8.5" font-weight="700">Production</text>
+      </svg>
+      {caption && (
+        <figcaption class="border-t border-brand-primary/10 bg-white px-4 py-2.5 text-xs text-ink-muted">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
+{
+  variant === 'cleanroom' && (
+    <figure class={`overflow-hidden rounded-2xl border border-brand-primary/15 bg-brand-primary ${className}`}>
+      <svg
+        viewBox="0 0 720 180"
+        class="h-full w-full"
+        role="img"
+        aria-label={label ?? 'Automated sensor manufacturing line and lean logistics blueprint'}
+      >
+        <defs>
+          <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="720" height="180" fill="#1755fb" />
+        <rect width="720" height="180" fill="url(#bpGrid)" />
+        <!-- Robotic assembly cells -->
+        {[90, 240, 390, 540].map((x, idx) => (
+          <g transform={`translate(${x}, 42)`}>
+            <rect width="106" height="84" rx="8" fill="#0f3bb5" fill-opacity="0.65" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" />
+            <circle cx="53" cy="34" r="16" fill="none" stroke="#93c5fd" stroke-width="2" />
+            <circle cx="53" cy="34" r="5" fill="#ffffff" />
+            <line x1="20" y1="64" x2="86" y2="64" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" />
+            <text x="53" y="106" text-anchor="middle" fill="#dbeafe" font-size="9.5" font-weight="700">
+              {['AUTOMATION 7.38 AVG', 'UTILIZATION 168.3%', 'MAPE 7.27%', 'CARRY COST 0.60%'][idx]}
+            </text>
+          </g>
+        ))}
+        <!-- Conveyor connector lines -->
+        <g stroke="#ffffff" stroke-width="2" stroke-dasharray="5 5" opacity="0.75">
+          <line x1="196" y1="84" x2="240" y2="84" />
+          <line x1="346" y1="84" x2="390" y2="84" />
+          <line x1="496" y1="84" x2="540" y2="84" />
+        </g>
+      </svg>
+      {caption && (
+        <figcaption class="border-t border-white/15 bg-brand-dark px-4 py-2 text-xs text-blue-100">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
+{
+  variant === 'sensor-traditional' && (
+    <svg viewBox="0 0 120 84" class={`h-20 w-full ${className}`} role="img" aria-label={label ?? 'Traditional industrial sensor schematic'}>
+      <rect width="120" height="84" rx="8" fill="#0f172a" />
+      <rect x="22" y="26" width="54" height="32" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="1.8" />
+      <rect x="76" y="32" width="22" height="20" rx="3" fill="#1755fb" />
+      <circle cx="44" cy="42" r="8" fill="#1755fb" stroke="#93c5fd" stroke-width="1.5" />
+      <line x1="12" y1="42" x2="22" y2="42" stroke="#94a3b8" stroke-width="3" />
+    </svg>
+  )
+}
+
+{
+  variant === 'sensor-low-end' && (
+    <svg viewBox="0 0 120 84" class={`h-20 w-full ${className}`} role="img" aria-label={label ?? 'Low End volume sensor module schematic'}>
+      <rect width="120" height="84" rx="8" fill="#0f172a" />
+      <rect x="28" y="20" width="64" height="44" rx="8" fill="#1e293b" stroke="#93c5fd" stroke-width="1.8" />
+      <circle cx="48" cy="42" r="7" fill="#1755fb" />
+      <circle cx="72" cy="42" r="7" fill="#1755fb" />
+      <rect x="44" y="64" width="32" height="7" rx="2" fill="#60a5fa" />
+    </svg>
+  )
+}
+
+{
+  variant === 'sensor-size' && (
+    <svg viewBox="0 0 120 84" class={`h-20 w-full ${className}`} role="img" aria-label={label ?? 'Ultra-compact Size segment sensor schematic'}>
+      <rect width="120" height="84" rx="8" fill="#0f172a" />
+      <polygon points="60,14 88,30 88,54 60,70 32,54 32,30" fill="#1e293b" stroke="#1755fb" stroke-width="2" />
+      <circle cx="60" cy="42" r="14" fill="#1755fb" stroke="#bfdbfe" stroke-width="1.5" />
+      <circle cx="60" cy="42" r="4" fill="#ffffff" />
+    </svg>
+  )
+}
+
+{
+  variant === 'sensor-high-end' && (
+    <svg viewBox="0 0 120 84" class={`h-20 w-full ${className}`} role="img" aria-label={label ?? 'High End precision sensor schematic'}>
+      <rect width="120" height="84" rx="8" fill="#0f172a" />
+      <rect x="30" y="18" width="60" height="48" rx="10" fill="#1755fb" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.8" />
+      <circle cx="60" cy="42" r="16" fill="#1755fb" stroke="#ffffff" stroke-width="1.5" />
+      <path d="M52,42 H68 M60,34 V50" stroke="#ffffff" stroke-width="1.8" />
+      <line x1="16" y1="32" x2="30" y2="32" stroke="#60a5fa" stroke-width="2.5" />
+      <line x1="16" y1="52" x2="30" y2="52" stroke="#60a5fa" stroke-width="2.5" />
+    </svg>
+  )
+}
+
+{
+  variant === 'sensor-performance' && (
+    <svg viewBox="0 0 120 84" class={`h-20 w-full ${className}`} role="img" aria-label={label ?? 'High-reliability Performance sensor schematic'}>
+      <rect width="120" height="84" rx="8" fill="#0f172a" />
+      <path d="M26,28 L44,18 H76 L94,28 V56 L76,66 H44 L26,56 Z" fill="#1e293b" stroke="#1755fb" stroke-width="2.2" />
+      <circle cx="48" cy="42" r="9" fill="#1755fb" stroke="#93c5fd" stroke-width="1.5" />
+      <rect x="66" y="34" width="18" height="16" rx="3" fill="#38bdf8" />
+    </svg>
+  )
+}

@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --color-brand-primary: #1755fb;
+  --color-brand-dark: #0f3bb5;
+  --color-brand-deep: #0b2a82;
+  --color-brand-tint: #eef3ff;
+  --color-brand-tint-strong: #dce6ff;
+  --color-brand-sky: #60a5fa;
+  --color-brand-aqua: #38bdf8;
+  --color-brand-teal: #2dd4bf;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8fafc;
+  --color-ink-primary: #0f172a;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #475569;
+  --color-border-subtle: #e2e8f0;
+}
+
+:root {
+  --color-brand-primary: #1755fb;
+  --color-brand-dark: #0f3bb5;
+  --color-brand-tint: #eef3ff;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8fafc;
+  --color-ink-primary: #0f172a;
+  --color-ink-muted: #475569;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-primary);
+    background-color: var(--color-surface);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--color-ink-primary);
+    background-color: var(--color-surface);
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, .display-heading {
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  /* Enforce tabular-nums on all financial numbers, metrics, and tables */
+  table,
+  .tabular-nums,
+  [data-numeric="true"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom editorial accents */
+.dot-matrix-pattern {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.9) 2.5px, transparent 2.5px);
+  background-size: 28px 28px;
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 85, 251, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 85, 251, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Scrollbar styling for wide data tables */
+.table-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.table-scroll::-webkit-scrollbar-track {
+  background: var(--color-surface-alt);
+  border-radius: 9999px;
+}
+.table-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-primary);
+}
+
+/* Subtle reveal animation for KPI cards */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+}
+
+/* Editorial Print Stylesheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+
+  .no-print,
+  nav[aria-label="Chapter navigation"],
+  [data-mobile-drawer],
+  button[data-interactive-only] {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  section {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+    padding-top: 16pt !important;
+    padding-bottom: 16pt !important;
+  }
+
+  .print-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  table {
+    font-size: 8.5pt !important;
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #475569;
+  }
+}

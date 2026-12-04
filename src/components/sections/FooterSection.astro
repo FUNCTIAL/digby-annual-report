@@ -1,0 +1,82 @@
+---
+import DigbyLogo from '@components/brand/DigbyLogo.astro';
+import { NAV_CHAPTERS, REPORT_META } from '@data/report';
+---
+
+<footer class="border-t border-slate-200 bg-ink-primary text-slate-300">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <DigbyLogo class="h-11 w-auto text-white" label="Digby logo" />
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
+          {REPORT_META.missionStatement}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={REPORT_META.pdfDownloadPath}
+            download={REPORT_META.pdfFileName}
+            class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-5 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-brand-dark"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download PDF
+          </a>
+          <a
+            href="#overview"
+            class="inline-flex items-center rounded-xl border border-slate-600 px-4 py-2.5 text-xs font-bold text-slate-200 transition-colors hover:border-white hover:text-white"
+          >
+            Back to Top ↑
+          </a>
+        </div>
+      </div>
+
+      <!-- <div class="lg:col-span-3">
+        <h2 class="text-xs font-extrabold tracking-widest text-white uppercase">Report Chapters</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          {NAV_CHAPTERS.map((chapter) => (
+            <li>
+              <a
+                href={`#${chapter.id}`}
+                class="flex items-center justify-between text-slate-300 transition-colors hover:text-white"
+              >
+                <span>{chapter.label}</span>
+                <span class="text-xs text-slate-500">{chapter.pageRef}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div> -->
+
+      <!-- <div class="lg:col-span-4">
+        <h2 class="text-xs font-extrabold tracking-widest text-white uppercase">
+          Corporate &amp; Edition Disclosures
+        </h2>
+        <p class="mt-4 text-xs leading-relaxed text-slate-400">
+          {REPORT_META.reportEditionNote}
+        </p>
+        <dl class="mt-4 space-y-2 border-t border-slate-800 pt-4 text-xs text-slate-400">
+          <div class="flex justify-between gap-2">
+            <dt class="font-semibold text-slate-300">Entity</dt>
+            <dd>{REPORT_META.legalName} ({REPORT_META.industryId})</dd>
+          </div>
+          <div class="flex justify-between gap-2">
+            <dt class="font-semibold text-slate-300">Reporting Period</dt>
+            <dd>FY 2034 (Ended Dec 31, 2034)</dd>
+          </div>
+          <div class="flex justify-between gap-2">
+            <dt class="font-semibold text-slate-300">Strategic Horizon</dt>
+            <dd>Eight-Year Review (2026–2034)</dd>
+          </div>
+        </dl>
+      </div> -->
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-400">
+      <p>© 2034 {REPORT_META.legalName}. All rights reserved. Engineered for Performance. Built for the Future.</p>
+      <!-- <p>Static Editorial Web Edition • Optimized for Print &amp; Accessibility (WCAG 2.1 AA)</p> -->
+    </div>
+  </div>
+</footer>

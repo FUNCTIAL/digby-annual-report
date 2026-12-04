@@ -1,0 +1,141 @@
+---
+import DigbyLogo from '@components/brand/DigbyLogo.astro';
+import { withBase } from '@data/assets';
+import { REPORT_META } from '@data/report';
+---
+
+<section id="overview" class="relative overflow-hidden bg-brand-primary text-white">
+  <!-- Subtle architectural grid overlay -->
+  <div class="pointer-events-none absolute inset-0 opacity-35" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+      <!-- Left Editorial Cover Column (mirrors Page 1) -->
+      <div class="lg:col-span-7">
+        <div class="flex flex-wrap items-center gap-4">
+          <DigbyLogo class="h-12 w-auto text-white sm:h-14" label="Digby corporate logo" />
+          <span class="rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-bold tracking-wider uppercase">
+            {REPORT_META.industryId} • {REPORT_META.fiscalYear}
+          </span>
+        </div>
+
+        <h1 class="mt-8 text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
+          ANNUAL<br />REPORT
+        </h1>
+
+        <p class="mt-3 text-xl font-medium tracking-[0.22em] text-blue-100 uppercase sm:text-2xl">
+          {REPORT_META.coverTagline}
+        </p>
+
+        <!-- <p class="mt-6 max-w-2xl text-base leading-relaxed text-blue-50/95 sm:text-lg">
+          {REPORT_META.brandHeadline} — <strong class="font-bold text-white">{REPORT_META.brandSubheadline}</strong>{' '}
+        </p> -->
+
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a
+            href={REPORT_META.pdfDownloadPath}
+            download={REPORT_META.pdfFileName}
+            class="inline-flex items-center gap-2.5 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-brand-primary shadow-md transition-all hover:bg-brand-tint hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download PDF
+          </a>
+
+          <a
+            href="#highlights"
+            class="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+          >
+            Explore Key Figures
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Cover Graphic (Dot Matrix + Stacked 20/34 matching Page 1) -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl border border-white/20 bg-brand-dark/45 p-6 backdrop-blur-xs sm:p-8">
+          <div class="flex items-end justify-between gap-6">
+            <div
+              class="dot-matrix-pattern h-36 flex-1 opacity-90 sm:h-44"
+              aria-hidden="true"
+            ></div>
+            <div class="tabular-nums select-none text-right leading-[0.82] font-extrabold tracking-tighter text-white">
+              <span class="block text-7xl sm:text-8xl">20</span>
+              <span class="block text-7xl sm:text-8xl">34</span>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-3 gap-3 border-t border-white/20 pt-5 text-left">
+            <div>
+              <p class="text-[11px] font-semibold tracking-wide text-blue-100 uppercase">Revenue</p>
+              <p class="tabular-nums mt-0.5 text-lg font-extrabold text-white">$536.8M</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold tracking-wide text-blue-100 uppercase">Net Profit</p>
+              <p class="tabular-nums mt-0.5 text-lg font-extrabold text-white">$92.5M</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold tracking-wide text-blue-100 uppercase">Stock Price</p>
+              <p class="tabular-nums mt-0.5 text-lg font-extrabold text-white">$184.41</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pages 2–3: Headquarters Architectural Spread & Corporate Mission Statement -->
+<section aria-labelledby="mission-heading" class="border-b border-slate-200 bg-surface-alt py-14 sm:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+      <!-- Left Editorial Visual: Page 2 Headquarters Entrance -->
+      <!-- <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs lg:col-span-5">
+        <img
+          src={withBase('/campus-side.png')}
+          alt="Digby solar-roofed corporate headquarters entrance with tagline Engineered for Performance, Built for the Future"
+          class="h-full max-h-[540px] w-full object-cover object-bottom"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure> -->
+
+      <!-- Aerial Campus Visual (fills container height & width edge-to-edge) -->
+      <figure class="min-h-[260px] overflow-hidden rounded-2xl border border-brand-primary/15 bg-white shadow-xs lg:col-span-6">
+        <img
+          src={withBase('/campus.png')}
+          alt="Blue-tinted aerial view of the Digby solar-roofed engineering campus and courtyard"
+          class="h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+        <!-- <figcaption class="border-t border-slate-100 px-4 py-2.5 text-xs text-ink-muted">
+          Digby Headquarters — Solar-roofed engineering campus featured in the FY 2034 Annual Report.
+        </figcaption> -->
+      </figure>
+
+      <!-- Mission Statement -->
+      <div class="flex flex-col justify-center lg:col-span-6">
+        <!-- <p class="text-xs font-extrabold tracking-widest text-brand-primary uppercase">
+          Pages 2–3 • Our Purpose &amp; Mission
+        </p> -->
+        <h2 id="mission-heading" class="text-2xl font-extrabold text-ink-primary sm:text-3xl">
+          {REPORT_META.brandHeadline}. <br /> <span class="text-brand-primary">{REPORT_META.brandSubheadline}</span>
+        </h2>
+        <blockquote class="mt-4 border-l-4 border-brand-primary pl-5 text-lg font-semibold leading-relaxed text-ink-primary sm:text-xl">
+          “{REPORT_META.missionStatement}”
+        </blockquote>
+        <!-- <p class="mt-3 text-xs font-medium text-ink-muted">
+          {REPORT_META.periodCovered}
+        </p> -->
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import StickyChapterNav from '@components/navigation/StickyChapterNav';
+import CommercialOperationsSection from '@components/sections/CommercialOperationsSection.astro';
+import FinancialDataSection from '@components/sections/FinancialDataSection.astro';
+import FooterSection from '@components/sections/FooterSection.astro';
+import GovernanceSection from '@components/sections/GovernanceSection.astro';
+import HeroSection from '@components/sections/HeroSection.astro';
+import KeyHighlightsSection from '@components/sections/KeyHighlightsSection.astro';
+import LeadershipLetterSection from '@components/sections/LeadershipLetterSection.astro';
+import ProductPortfolioSection from '@components/sections/ProductPortfolioSection.astro';
+import StrategyMarketsSection from '@components/sections/StrategyMarketsSection.astro';
+import SustainabilitySection from '@components/sections/SustainabilitySection.astro';
+import { NAV_CHAPTERS, REPORT_META } from '@data/report';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <StickyChapterNav
+    client:load
+    chapters={NAV_CHAPTERS}
+    pdfPath={REPORT_META.pdfDownloadPath}
+    pdfFileName={REPORT_META.pdfFileName}
+  />
+
+  <main id="main-content">
+    <HeroSection />
+    <KeyHighlightsSection />
+    <LeadershipLetterSection />
+    <StrategyMarketsSection />
+    <ProductPortfolioSection />
+    <CommercialOperationsSection />
+    <FinancialDataSection />
+    <SustainabilitySection />
+    <!-- <GovernanceSection /> -->
+  </main>
+
+  <FooterSection />
+</BaseLayout>

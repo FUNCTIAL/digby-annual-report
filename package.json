@@ -1,0 +1,23 @@
+{
+  "name": "digby-annual-report-2034",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Digby Inc. FY2034 Annual Report — Interactive Editorial Web Application",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^4.1.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.7.0",
+    "preact": "^10.26.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.0"
+  }
+}

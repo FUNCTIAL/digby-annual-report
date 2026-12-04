@@ -1,0 +1,36 @@
+---
+import FinancialDataExplorer from '@components/charts/FinancialDataExplorer';
+import { COMPETITIVE_LANDSCAPE, FINANCIAL_DISCLOSURES } from '@data/financials';
+import { PRODUCTION_OPERATIONS } from '@data/operations';
+import { SENSOR_PRODUCTS } from '@data/portfolio';
+---
+
+<section
+  id="financial-data"
+  aria-labelledby="financial-data-heading"
+  class="scroll-mt-20 border-y border-slate-200 bg-surface-alt py-16 sm:py-20"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl">
+      <!-- <p class="text-xs font-extrabold tracking-widest text-brand-primary uppercase">
+        Pages 4, 7, 8, 16–20 • Interactive Data Explorer
+      </p> -->
+      <h2 id="financial-data-heading" class="mt-2 text-3xl font-extrabold text-ink-primary sm:text-4xl">
+        Financial Benchmarks, Portfolio Specs &amp; Operational Tables
+      </h2>
+      <p class="mt-3 text-base text-ink-muted">
+        Search, filter, and sort every financial and operational table extracted directly from the FY 2034 Annual Report. All numeric values use tabular alignment for accurate comparison.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <FinancialDataExplorer
+        client:visible
+        competitors={COMPETITIVE_LANDSCAPE}
+        disclosures={FINANCIAL_DISCLOSURES}
+        products={SENSOR_PRODUCTS}
+        portfolioTotal={PRODUCTION_OPERATIONS.portfolioTotal}
+      />
+    </div>
+  </div>
+</section>
