@@ -120,9 +120,9 @@ export default function OperationsCharts({ products }: Props) {
               })}
               {/* 90% Target dashed line */}
               <line x1="42" y1={220 - 0.9 * 185} x2="704" y2={220 - 0.9 * 185} stroke="#0f3bb5" stroke-dasharray="4 4" stroke-width="1.2" />
-              <text x="702" y={220 - 0.9 * 185 - 5} text-anchor="end" fill="#0f3bb5" font-size="9" font-weight="700">
+              {/*<text x="702" y={220 - 0.9 * 185 - 5} text-anchor="end" fill="#0f3bb5" font-size="9" font-weight="700">
                 90% Target
-              </text>
+              </text>*/}
 
               {ordered.map((p, idx) => {
                 const gx = 56 + idx * 81;

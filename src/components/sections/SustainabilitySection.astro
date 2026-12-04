@@ -73,8 +73,10 @@ import { SUSTAINABILITY_ESG } from '@data/operations';
         <!-- <div class="flex flex-wrap items-center gap-2.5" aria-label="Aligned UN Sustainable Development Goals">
           {SUSTAINABILITY_ESG.sdgs.map((sdg) => (
             <img
-              src={withBase(`/mini_sdg${sdg.number}.png`)}
+              src={withBase(`/mini_sdg${sdg.number}.webp`)}
               alt={`UN Sustainable Development Goal ${sdg.number}: ${sdg.title}`}
+              width="172"
+              height="172"
               class="h-11 w-11 rounded-lg object-cover shadow-xs"
               loading="lazy"
               decoding="async"
@@ -89,8 +91,10 @@ import { SUSTAINABILITY_ESG } from '@data/operations';
             <div>
               <div class="flex items-start gap-4">
                 <img
-                  src={withBase(`/mini_sdg${sdg.number}.png`)}
+                  src={withBase(`/mini_sdg${sdg.number}.webp`)}
                   alt={`UN Sustainable Development Goal ${sdg.number}: ${sdg.title}`}
+                  width="172"
+                  height="172"
                   class="h-24 w-24 shrink-0 rounded-xl object-cover shadow-xs"
                   loading="lazy"
                   decoding="async"

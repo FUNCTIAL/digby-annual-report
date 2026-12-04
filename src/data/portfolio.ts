@@ -175,7 +175,7 @@ export const SENSOR_PRODUCTS: SensorProduct[] = [
     segSharePct: 18.0,
     revenueM: 45.2,
     revenueMixPct: 8.4,
-    awarenessPct: 87,
+    awarenessPct: 91,
     accessibilityPct: 99,
     contributionMarginPct: 38,
     plantUtilizationPct: 131,
@@ -343,7 +343,7 @@ export const GE_NINE_BOX_CELLS: GeNineBoxCell[] = [
 ];
 
 export const MDS_INTRO =
-  'Beyond two-dimensional Performance/Size drift coordinates, Digby’s R&D team conducted Principal Component / Multidimensional Scaling (MDS) perceptual mapping across all five market segments—evaluating nine customer perception vectors (Best Fit, Design, Brand Recognition, Accessibility, Newness, Durability, High Reliability, Small Size, and Value Price) against every competing sensor in Industry C165559.';
+  'Beyond two-dimensional Performance/Size drift coordinates, Digby’s R&D team conducted Principal Component / Multidimensional Scaling (MDS) perceptual mapping across all five market segments—evaluating nine customer perception vectors (Best Fit, Design, Brand Recognition, Accessibility, Newness, Durability, High Reliability, Small Size, and Value Price) against every competing sensor in the industry.';
 
 export const MDS_SEGMENT_MAPS: MdsSegmentMap[] = [
   {

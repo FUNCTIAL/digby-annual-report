@@ -1,6 +1,8 @@
 ---
 import DigbyLogo from '@components/brand/DigbyLogo.astro';
 import { NAV_CHAPTERS, REPORT_META } from '@data/report';
+
+const pub = REPORT_META.publishingDetails;
 ---
 
 <footer class="border-t border-slate-200 bg-ink-primary text-slate-300">
@@ -30,6 +32,55 @@ import { NAV_CHAPTERS, REPORT_META } from '@data/report';
           >
             Back to Top ↑
           </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
+          <h2 class="text-xs font-extrabold tracking-widest text-white uppercase">
+            Publishing Details
+          </h2>
+          <dl class="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 text-xs sm:grid-cols-2">
+            <div>
+              <dt class="font-bold tracking-wide text-slate-400 uppercase">Publisher</dt>
+              <dd class="mt-1 font-semibold text-white">{pub.publisher}</dd>
+              <dd class="mt-0.5 leading-relaxed text-slate-300">{pub.address}</dd>
+            </div>
+            <div>
+              <dt class="font-bold tracking-wide text-slate-400 uppercase">Contact</dt>
+              <dd class="mt-1 text-slate-300">
+                Phone:{' '}
+                <a href="tel:+6620001659" class="font-semibold text-white transition-colors hover:text-blue-300">
+                  {pub.phone}
+                </a>
+              </dd>
+              <dd class="mt-0.5 text-slate-300">
+                Email:{' '}
+                <a
+                  href={`mailto:${pub.email}`}
+                  class="font-semibold text-white transition-colors hover:text-blue-300"
+                >
+                  {pub.email}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="font-bold tracking-wide text-slate-400 uppercase">Editing</dt>
+              <dd class="mt-1 leading-relaxed text-slate-300">{pub.editing}</dd>
+            </div>
+            <div>
+              <dt class="font-bold tracking-wide text-slate-400 uppercase">Data &amp; Analytics</dt>
+              <dd class="mt-1 leading-relaxed text-slate-300">{pub.analytics}</dd>
+            </div>
+            <div>
+              <dt class="font-bold tracking-wide text-slate-400 uppercase">Design &amp; Production</dt>
+              <dd class="mt-1 text-slate-300">{pub.design}</dd>
+            </div>
+            <div>
+              <dt class="font-bold tracking-wide text-slate-400 uppercase">Publication Details</dt>
+              <dd class="mt-1 text-slate-300">{pub.publicationDetails}</dd>
+            </div>
+          </dl>
         </div>
       </div>
 

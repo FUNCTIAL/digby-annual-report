@@ -109,7 +109,9 @@ export const STOCK_PRICE_COMPARISON = {
   marketCap: '$713M',
   peRatio: '7.7×',
   bookValuePerShare: '$58.84',
-  epsGrowthLabel: '+65% YoY',
+  eps2033: 14.9,
+  eps2034: 23.9,
+  epsGrowthLabel: '+60% YoY',
 } as const;
 
 export const INCOME_DOLLARS_COMPARISON: ComparativeBarMetric[] = [
@@ -283,9 +285,23 @@ export const STRATEGIC_ROADMAP_2035: StrategicRoadmapStep[] = [
 
 export const CONSOLIDATED_BALANCE_SHEET: FinancialStatementRow[] = [
   { id: 'bs-assets-hdr', label: 'Assets', rowType: 'section', fy2034K: null, fy2033K: null },
-  { id: 'bs-cash', label: 'Cash', rowType: 'item', fy2034K: 44_849, fy2033K: 18_908 },
-  { id: 'bs-ar', label: 'Accounts receivable', rowType: 'item', fy2034K: 66_180, fy2033K: 42_173 },
-  { id: 'bs-inv', label: 'Inventory', rowType: 'item', fy2034K: 26_730, fy2033K: 25_601 },
+  { id: 'bs-cash', label: 'Cash', rowType: 'item', fy2034K: 44_849, fy2033K: 18_908, indent: true },
+  {
+    id: 'bs-ar',
+    label: 'Accounts receivable',
+    rowType: 'item',
+    fy2034K: 66_180,
+    fy2033K: 42_173,
+    indent: true,
+  },
+  {
+    id: 'bs-inv',
+    label: 'Inventory',
+    rowType: 'item',
+    fy2034K: 26_730,
+    fy2033K: 25_601,
+    indent: true,
+  },
   {
     id: 'bs-curr-assets',
     label: 'Total current assets',

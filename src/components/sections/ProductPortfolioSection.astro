@@ -56,8 +56,10 @@ const orderedProducts = DISPLAY_ORDER.map((name) =>
         <article class="print-avoid-break group rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-brand-primary/40 hover:shadow-md">
           <div class="overflow-hidden rounded-xl bg-slate-950">
             <img
-              src={withBase(`/${product.name}.png`)}
+              src={withBase(`/${product.name}.webp`)}
               alt={`${product.name} — Digby ${product.primarySegment} sensor`}
+              width="207"
+              height="207"
               class="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105"
               loading="lazy"
               decoding="async"
@@ -194,7 +196,7 @@ const orderedProducts = DISPLAY_ORDER.map((name) =>
 
     <!-- Pages 10–12: Interactive MDS Perceptual Map Explorer -->
     <div class="mt-14">
-      <div class="max-w-4xl">
+      <div class="max-w-5xl">
         <p class="text-xs font-extrabold tracking-widest text-brand-primary uppercase">
           Customer Perception Positioning
         </p>

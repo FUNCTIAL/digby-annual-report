@@ -164,8 +164,8 @@ export default function SegmentOverviewCharts({ segments, netProfitComparison }:
               const y = 152 - (tick / 100) * 124;
               return (
                 <g key={tick}>
-                  <line x1="36" y1={y} x2="304" y2={y} stroke="#e2e8f0" stroke-width="1" />
-                  <text x="30" y={y + 4} text-anchor="end" fill="#64748b" font-size="10" font-weight="600">
+                  <line x1="50" y1={y} x2="308" y2={y} stroke="#e2e8f0" stroke-width="1" />
+                  <text x="44" y={y + 4} text-anchor="end" fill="#64748b" font-size="10" font-weight="600">
                     ${tick}M
                   </text>
                 </g>
@@ -174,7 +174,7 @@ export default function SegmentOverviewCharts({ segments, netProfitComparison }:
 
             {netProfitComparison.map((item, idx) => {
               const barH = (item.valueM / 100) * 124;
-              const x = idx === 0 ? 78 : 186;
+              const x = idx === 0 ? 90 : 196;
               const y = 152 - barH;
               return (
                 <g key={item.year}>

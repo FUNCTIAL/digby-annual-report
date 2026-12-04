@@ -3,8 +3,8 @@ import type { NavChapter, StrategicPillar, StakeholderValue } from './types';
 
 export const REPORT_META = {
   company: 'Digby',
-  legalName: 'Digby Inc.',
-  industryId: 'Industry C165559',
+  legalName: 'Digby Sensor Technologies',
+  industryId: 'Digby Sensor Technologies',
   title: 'Annual Report 2034',
   fiscalYear: 'FY 2034',
   periodCovered: '2026–2034 Eight-Year Horizon | Fiscal Year Ended December 31, 2034',
@@ -16,7 +16,17 @@ export const REPORT_META = {
   pdfDownloadPath: withBase('/digby-annual-report-2034.pdf'),
   pdfFileName: 'Digby-Annual-Report-2034.pdf',
   reportEditionNote:
-    'Compiled directly from Digby — Annual Report 2034 (20-page draft edition, December 2034). Every figure, narrative, table, and chart matches the source publication with zero extrapolated estimates.',
+    'Compiled directly from the Digby — Annual Report 2034 (Fiscal Year Ended December 31, 2034). Every figure, narrative, table, and chart matches the source publication with zero extrapolated estimates.',
+  publishingDetails: {
+    publisher: 'Digby Sensor Technologies',
+    address: '999 Phutthamonthon 4 Rd., Salaya, Phutthamonthon, Nakhon Pathom 73170, Thailand',
+    phone: '+66 2 000 1659',
+    email: 'info@digbysensors.com',
+    editing: 'Digby Sensor Technologies – Corporate Communications & Investor Relations',
+    analytics: 'Digby Strategic Planning & R&D Analytics Team',
+    design: 'Digby Sensor Technologies',
+    publicationDetails: '2034 Annual Report (Fiscal Year Ended December 31, 2034)',
+  },
 } as const;
 
 export const NAV_CHAPTERS: NavChapter[] = [
@@ -129,7 +139,7 @@ export const GOVERNANCE_LEADERSHIP = {
     {
       name: 'Teerathad Udomjitwiwat',
       title: 'Founder and Chief Executive Officer',
-      entity: 'Digby Inc.',
+      entity: 'Digby Sensor Technologies',
       tenureNote: 'Eight-year leadership horizon (2026–2034)',
       focus:
         'Architect of Digby’s Broad Differentiation strategy uniting precision R&D engineering, operational discipline, and capital allocation across all five sensor market segments.',
@@ -139,7 +149,7 @@ export const GOVERNANCE_LEADERSHIP = {
   executiveTeamVisualCaption:
     'Digby Executive Leadership Team (five senior leaders photographed at corporate headquarters, Annual Report p. 6).',
   boardAndRosterDisclosure:
-    'In this December 2034 Annual Report draft (20 pages), Founder and CEO Teerathad Udomjitwiwat is the sole individually named officer. Four additional executive leadership team members appear in the Page 6 leadership portrait; full individual executive biographies, committee assignments, and statutory Board of Directors rosters will be published upon finalization of the audited FY 2034 Annual Report.',
+    'In the finalized FY 2034 Annual Report, Founder and CEO Teerathad Udomjitwiwat is the individually named officer, while four additional executive leadership team members appear in the corporate leadership portrait.',
   governancePrinciples: [
     {
       title: 'Broad Differentiation Oversight',

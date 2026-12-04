@@ -21,6 +21,8 @@ interface Props {
     readonly marketCap: string;
     readonly peRatio: string;
     readonly bookValuePerShare: string;
+    readonly eps2033: number;
+    readonly eps2034: number;
     readonly epsGrowthLabel: string;
   };
   incomeDollars: ComparativeBarMetric[];
@@ -261,7 +263,7 @@ export default function FinancePerformanceCharts(props: Props) {
               </div>
             </div>
 
-            {/* Returns (ROA, ROE) & Stock Price */}
+            {/* Returns (ROA, ROE), EPS & Stock Price */}
             <div class="flex flex-col justify-between gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-5">
               <div>
                 <div class="flex items-center justify-between gap-2">
@@ -280,8 +282,8 @@ export default function FinancePerformanceCharts(props: Props) {
                   </div>
                 </div>
 
-                {/* ROA & ROE Grouped Bars */}
-                <div class="tabular-nums mt-4 space-y-4">
+                {/* ROA, ROE & EPS Grouped Bars */}
+                <div class="tabular-nums mt-4 space-y-3.5">
                   {props.returnRatios.map((r) => (
                     <div key={r.id}>
                       <div class="flex items-center justify-between text-xs">
@@ -320,6 +322,42 @@ export default function FinancePerformanceCharts(props: Props) {
                       </div>
                     </div>
                   ))}
+
+                  {/* Diluted EPS ($) Bar Comparison */}
+                  <div>
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-extrabold text-ink-primary">EPS ($)</span>
+                      <span class="rounded-full bg-brand-tint px-2 py-0.5 text-[11px] font-extrabold text-brand-primary">
+                        {props.stockPrice.epsGrowthLabel}
+                      </span>
+                    </div>
+                    <div class="mt-1.5 space-y-1.5">
+                      <div class="flex items-center gap-2 text-xs">
+                        <span class="w-9 font-semibold text-ink-muted">2033</span>
+                        <div class="h-3.5 flex-1 overflow-hidden rounded-xs bg-slate-100">
+                          <div
+                            class="h-full bg-slate-400"
+                            style={{ width: `${(props.stockPrice.eps2033 / 30) * 100}%` }}
+                          />
+                        </div>
+                        <span class="w-12 text-right font-bold text-ink-secondary">
+                          ${props.stockPrice.eps2033.toFixed(1)}
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-2 text-xs">
+                        <span class="w-9 font-bold text-brand-primary">2034</span>
+                        <div class="h-3.5 flex-1 overflow-hidden rounded-xs bg-slate-100">
+                          <div
+                            class="h-full bg-brand-primary"
+                            style={{ width: `${(props.stockPrice.eps2034 / 30) * 100}%` }}
+                          />
+                        </div>
+                        <span class="w-12 text-right font-extrabold text-brand-primary">
+                          ${props.stockPrice.eps2034.toFixed(1)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -370,7 +408,11 @@ export default function FinancePerformanceCharts(props: Props) {
                     BVPS: <strong class="text-ink-primary">{props.stockPrice.bookValuePerShare}</strong>
                   </span>
                   <span>
-                    EPS: <strong class="text-brand-primary">{props.stockPrice.epsGrowthLabel}</strong>
+                    EPS:{' '}
+                    <strong class="text-brand-primary">
+                      ${props.stockPrice.eps2033.toFixed(1)} → ${props.stockPrice.eps2034.toFixed(1)} (
+                      {props.stockPrice.epsGrowthLabel})
+                    </strong>
                   </span>
                 </div>
               </div>

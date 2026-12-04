@@ -73,7 +73,7 @@ export default function GeMcKinseyChart({ products }: Props) {
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 class="text-sm font-extrabold text-ink-primary">
-                Digby Co. Sensor Portfolio 2034 — SATT vs. CPOS
+                Digby Inc. Sensor Portfolio 2034 — SATT vs. CPOS
               </h4>
               <p class="mt-0.5 text-[11px] font-medium text-ink-muted">
                 {sizingMode === "segment"
