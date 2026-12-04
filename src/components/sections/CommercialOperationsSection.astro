@@ -2,6 +2,7 @@
 import VisualPlaceholders from '@components/brand/VisualPlaceholders.astro';
 import EightYearExpansionChart from '@components/charts/EightYearExpansionChart';
 import OperationsCharts from '@components/charts/OperationsCharts';
+import ReportDataTable from '@components/charts/ReportDataTable';
 import { withBase } from '@data/assets';
 import { EIGHT_YEAR_PERFORMANCE } from '@data/financials';
 import { MARKETING_EXECUTION, PRODUCTION_OPERATIONS } from '@data/operations';
@@ -179,7 +180,7 @@ import { SENSOR_PRODUCTS } from '@data/portfolio';
         Production &amp; Operational Execution
       </h3>
 
-      <!-- 4 Operational KPI Cards (Page 15) -->
+      <!-- 4 Operational KPI Cards -->
       <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PRODUCTION_OPERATIONS.kpis.map((kpi) => (
           <div class="rounded-2xl border border-brand-primary/20 bg-brand-tint p-5 text-center">
@@ -212,12 +213,22 @@ import { SENSOR_PRODUCTS } from '@data/portfolio';
         </div>
       </div>
 
+      <!-- Sortable Forecasting & Inventory Control Table (8 Lines + Portfolio Total) -->
+      <div class="mt-8">
+        <ReportDataTable
+          client:visible
+          mode="forecasting"
+          products={SENSOR_PRODUCTS}
+          portfolioTotal={PRODUCTION_OPERATIONS.portfolioTotal}
+        />
+      </div>
+
       <!-- Interactive 8-Year Sales & Contribution Margin Chart (client:visible) -->
       <div class="mt-8">
         <EightYearExpansionChart client:visible data={EIGHT_YEAR_PERFORMANCE} />
       </div>
 
-      <!-- Permanent Cost Advantages Callout (Page 17) -->
+      <!-- Permanent Cost Advantages Callout -->
       <div class="mt-6 rounded-2xl border border-brand-primary/25 bg-brand-tint p-6 sm:p-7">
         <h4 class="text-lg font-extrabold text-ink-primary">
           {PRODUCTION_OPERATIONS.costLeadership.headline}
@@ -235,7 +246,7 @@ import { SENSOR_PRODUCTS } from '@data/portfolio';
         </div>
       </div>
 
-      <!-- Asset Optimization & Stockout Post-Mortem (Page 18) -->
+      <!-- Asset Optimization & Stockout Post-Mortem -->
       <div class="mt-10">
         <h4 class="text-xl font-extrabold text-ink-primary">
           Asset Optimization &amp; FY 2035 Stockout Post-Mortem

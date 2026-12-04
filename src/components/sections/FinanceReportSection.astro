@@ -1,6 +1,7 @@
 ---
 import ConsolidatedStatementsViewer from '@components/charts/ConsolidatedStatementsViewer';
 import FinancePerformanceCharts from '@components/charts/FinancePerformanceCharts';
+import ReportDataTable from '@components/charts/ReportDataTable';
 import {
   BALANCE_SHEET_ASSETS_STACK,
   BALANCE_SHEET_FUNDING_STACK,
@@ -28,6 +29,7 @@ import {
   STOCK_PRICE_COMPARISON,
   STRATEGIC_ROADMAP_2035,
 } from '@data/financeReport';
+import { FINANCIAL_DISCLOSURES } from '@data/financials';
 ---
 
 <section
@@ -91,6 +93,17 @@ import {
         plantUtilization={PLANT_UTILIZATION_2034}
         debtProfile={DEBT_PROFILE_2034}
         strategicRoadmap={STRATEGIC_ROADMAP_2035}
+      />
+    </div>
+
+
+
+    <!-- Key Financial & Operational Disclosures Summary Table -->
+    <div class="mt-12 border-t border-slate-200 pt-12">
+      <ReportDataTable
+        client:visible
+        mode="disclosures"
+        disclosures={FINANCIAL_DISCLOSURES}
       />
     </div>
 

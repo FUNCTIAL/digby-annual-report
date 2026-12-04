@@ -188,7 +188,7 @@ export const SEGMENT_REVENUES: SegmentRevenue[] = [
     revenue2034: 95.1,
     products: [{ name: 'Dune', revenueM: 95.1 }],
     description:
-      'The Size market served as Digby’s highest-revenue individual product, with Dune generating $95.1 million. The Size market accounted for 17.7% of total revenue.',
+      'The Size market was led by Dune, Digby’s #1 segment-share leader (44.1%) and second-highest-revenue individual product at $95.1 million (behind Dell’s $108.4 million). The Size market accounted for 17.7% of total revenue.',
     highlight: '44.1% segment market share',
   },
   {

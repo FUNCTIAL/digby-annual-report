@@ -261,24 +261,24 @@ export default function StickyChapterNav({
                     }`}
                   >
                     <span>{chapter.label}</span>
-                    <span
+                    {/*<span
                       class={`text-xs ${isActive ? "text-blue-100" : "text-ink-muted"}`}
                     >
                       {chapter.pageRef}
-                    </span>
+                    </span>*/}
                   </a>
                 </li>
               );
             })}
           </ul>
           <div class="mt-3 flex gap-2 border-t border-slate-100 pt-3">
-            <button
+            {/*<button
               type="button"
               onClick={handlePrint}
               class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-ink-secondary hover:bg-brand-tint"
             >
               Print Report
-            </button>
+            </button>*/}
             <a
               href={pdfPath}
               download={pdfFileName}

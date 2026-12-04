@@ -1,7 +1,13 @@
 ---
 import VisualPlaceholders from '@components/brand/VisualPlaceholders.astro';
 import IndustryDemandChart from '@components/charts/IndustryDemandChart';
-import { INDUSTRY_DEMAND_SERIES, INDUSTRY_OVERVIEW, SEGMENT_REVENUES } from '@data/financials';
+import ReportDataTable from '@components/charts/ReportDataTable';
+import {
+  COMPETITIVE_LANDSCAPE,
+  INDUSTRY_DEMAND_SERIES,
+  INDUSTRY_OVERVIEW,
+  SEGMENT_REVENUES,
+} from '@data/financials';
 import { STAKEHOLDER_VALUES, STRATEGIC_PILLARS } from '@data/report';
 
 const PILLAR_ICONS: Record<string, string> = {
@@ -95,6 +101,15 @@ const PILLAR_ICONS: Record<string, string> = {
             horizon={INDUSTRY_OVERVIEW.horizon}
           />
         </div>
+      </div>
+
+      <!-- Competitive Landscape Benchmark Table (6 Industry Firms) -->
+      <div class="mt-8">
+        <ReportDataTable
+          client:visible
+          mode="competitive"
+          competitors={COMPETITIVE_LANDSCAPE}
+        />
       </div>
 
       <!-- Five Market Segment Breakdown Cards -->

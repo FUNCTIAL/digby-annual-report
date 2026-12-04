@@ -32,13 +32,13 @@ export const MARKETING_EXECUTION = {
     averageAwareness: '89.75%',
     awarenessYoy: '+4.38 pp YoY',
     awarenessPriorYear: '85.38% in 2033',
-    averageAccessibility: '99.50%',
+    averageAccessibility: '99.63%',
     accessibilityTargetStatus: '8/8 products exceeded 90% target',
   },
   executionPillars: [
     {
       title: 'Near-Universal Channel Accessibility',
-      body: '8 of 8 products exceeded the 90% corporate target, averaging 99.50% (100% on Daze, Duck, Dell, Dot, and Dodo; 99% on Dumbo, Dream, and Dune), eliminating distribution friction across OEM buyers.',
+      body: '8 of 8 products exceeded the 90% corporate target, averaging 99.63% (100% on Daze, Duck, Dumbo, Dream, and Dodo; 99% on Dell, Dot, and Dune), eliminating distribution friction across OEM buyers.',
     },
     {
       title: 'Broad-Based Brand Awareness Gains',

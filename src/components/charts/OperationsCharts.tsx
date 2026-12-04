@@ -97,7 +97,7 @@ export default function OperationsCharts({ products }: Props) {
             </span>
             <span class="inline-flex items-center gap-2">
               <span class="h-3 w-3 rounded-xs bg-brand-primary" aria-hidden="true" />
-              Channel Accessibility (%) — Avg. 99.50% (8/8 &gt; 90% target)
+              Channel Accessibility (%) — Avg. 99.63% (8/8 &gt; 90% target)
             </span>
           </div>
           <div class="overflow-x-auto">

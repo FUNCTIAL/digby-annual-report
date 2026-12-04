@@ -1,6 +1,7 @@
 ---
 import GeMcKinseyChart from '@components/charts/GeMcKinseyChart';
 import MdsPerceptualExplorer from '@components/charts/MdsPerceptualExplorer';
+import ReportDataTable from '@components/charts/ReportDataTable';
 import { withBase } from '@data/assets';
 import {
   GE_MCKINSEY_META,
@@ -97,14 +98,19 @@ const orderedProducts = DISPLAY_ORDER.map((name) =>
       ))}
     </div>
 
-    <!-- R&D Efficiency Narrative (Page 8) -->
+    <!-- R&D Efficiency Narrative -->
     <div class="mt-8 grid grid-cols-1 gap-5 rounded-2xl border border-slate-200 bg-white p-6 md:grid-cols-2">
       {RD_OVERVIEW.introParagraphs.map((p) => (
         <p class="text-sm leading-relaxed text-ink-secondary">{p}</p>
       ))}
     </div>
 
-    <!-- Page 9: GE-McKinsey Nine-Box Portfolio Analysis -->
+    <!-- Sortable Product Portfolio Technical Specifications Table -->
+    <div class="mt-8">
+      <ReportDataTable client:visible mode="portfolio" products={SENSOR_PRODUCTS} />
+    </div>
+
+    <!-- GE-McKinsey Nine-Box Portfolio Analysis -->
     <div class="mt-14">
       <div class="max-w-4xl">
         <p class="text-xs font-extrabold tracking-widest text-brand-primary uppercase">
@@ -194,7 +200,7 @@ const orderedProducts = DISPLAY_ORDER.map((name) =>
       </div>
     </div>
 
-    <!-- Pages 10–12: Interactive MDS Perceptual Map Explorer -->
+    <!-- Interactive MDS Perceptual Map Explorer -->
     <div class="mt-14">
       <div class="max-w-5xl">
         <p class="text-xs font-extrabold tracking-widest text-brand-primary uppercase">
@@ -212,7 +218,7 @@ const orderedProducts = DISPLAY_ORDER.map((name) =>
         <MdsPerceptualExplorer client:visible maps={MDS_SEGMENT_MAPS} />
       </div>
 
-      <!-- Page 12 R&D Summary Callout -->
+      <!-- R&D Summary Callout -->
       <div class="mt-8 rounded-2xl border border-brand-primary/25 bg-brand-tint p-6 sm:p-7">
         <h4 class="text-sm font-extrabold tracking-wider text-brand-primary uppercase">
           Summary: Research &amp; Development

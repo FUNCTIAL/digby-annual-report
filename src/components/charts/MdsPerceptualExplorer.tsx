@@ -156,7 +156,7 @@ export default function MdsPerceptualExplorer({ maps }: Props) {
               <span class="h-3 w-3 rounded-full bg-brand-primary" aria-hidden="true" /> Digby Sensor
             </span>
             <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
-              <span class="h-2.5 w-2.5 rounded-full bg-slate-500" aria-hidden="true" /> Competing Sensor (Industry C165559)
+              <span class="h-2.5 w-2.5 rounded-full bg-slate-500" aria-hidden="true" /> Competing Sensor
             </span>
             <span class="inline-flex items-center gap-1.5">
               <span class="h-0.5 w-4 bg-slate-400" aria-hidden="true" /> Customer Perception Vector
